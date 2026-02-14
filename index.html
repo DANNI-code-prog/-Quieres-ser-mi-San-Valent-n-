@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hearts-container {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 32px;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: #ddd;
+            color: #333;
+            flex: 1;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: translate(20px, -20px);
+            background: #ccc;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff1493;
+            pointer-events: none;
+        }
+
+        .success-message {
+            display: none;
+            animation: slideDown 0.8s ease-out;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h2 {
+            color: #764ba2;
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+
+        .success-message h2 {
+            color: #764ba2;
+            font-size: 36px;
+            margin: 20px 0;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 20px;
+            margin: 20px 0;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #ff1493;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.3);
+        }
+
+        .message-box p {
+            font-size: 20px !important;
+            line-height: 2;
+            color: #333 !important;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .initial-content {
+            transition: opacity 0.5s ease;
+        }
+
+        .initial-content.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            to {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        .welcome-screen {
+            animation: fadeIn 1s ease-in;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        .welcome-screen h1, .welcome-screen h2 {
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .final-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .final-section.show {
+            display: flex;
+        }
+
+        .final-photos-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 15px;
+            z-index: 1;
+        }
+
+        .final-photo-item {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: photoFloat 4s ease-in-out infinite;
+        }
+
+        .final-photo-item:nth-child(1) { animation-delay: 0s; }
+        .final-photo-item:nth-child(2) { animation-delay: 0.5s; }
+        .final-photo-item:nth-child(3) { animation-delay: 1s; }
+        .final-photo-item:nth-child(4) { animation-delay: 1.5s; }
+        .final-photo-item:nth-child(5) { animation-delay: 2s; }
+        .final-photo-item:nth-child(6) { animation-delay: 0.3s; }
+        .final-photo-item:nth-child(7) { animation-delay: 0.8s; }
+        .final-photo-item:nth-child(8) { animation-delay: 1.3s; }
+
+        @keyframes photoFloat {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.1);
+            }
+        }
+
+        .final-photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .final-message {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff1493;
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 600px;
+            animation: messageAppear 1s ease-out;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .final-message h2 {
+            color: #ff1493;
+            font-size: 40px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff1493;
+        }
+
+        .final-message p {
+            color: #fff;
+            font-size: 18px;
+            line-height: 2;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-final {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff1493;
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .close-final:hover {
+            background: #ff69b4;
+            transform: rotate(90deg);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.5s ease-out;
+            overflow: auto;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .photos-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 15px;
+            opacity: 0.3;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .photos-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.95) 0%, rgba(255, 192, 203, 0.95) 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .modal-content h2 {
+            color: #fff;
+            font-size: 40px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content p {
+            color: #fff;
+            font-size: 18px;
+            line-height: 2;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin: 0;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            color: #764ba2;
+            font-size: 28px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            font-weight: bold;
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            width: 25px;
+            border-radius: 5px;
+        }
+
+        .photo-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="canción.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="final-section" id="finalSection">
+        <div class="final-photos-grid">
+            <div class="final-photo-item"><img src="1.jpg" alt="Foto 1"></div>
+            <div class="final-photo-item"><img src="2.jpg" alt="Foto 2"></div>
+            <div class="final-photo-item"><img src="3.jpg" alt="Foto 3"></div>
+            <div class="final-photo-item"><img src="4.jpg" alt="Foto 4"></div>
+            <div class="final-photo-item"><img src="5.jpg" alt="Foto 5"></div>
+            <div class="final-photo-item"><img src="6.jpg" alt="Foto 6"></div>
+            <div class="final-photo-item"><img src="7.jpg" alt="Foto 7"></div>
+            <div class="final-photo-item"><img src="8.jpg" alt="Foto 8"></div>
+        </div>
+        
+        <div class="final-message">
+            <button class="close-final" onclick="closeFinalSection()">×</button>
+            <h2>Para mi San Valentín ...</h2>
+            <p>
+                Gracias por llenar mis días de alegría y hacer que mi corazón lata más fuerte. 
+                No hay nadie en el mundo con quien prefiera estar más que contigo. 
+                ¡Te amo muchísimo!
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-screen" id="welcomeScreen">
+            <h1 style="font-size: 42px; color: #ff1493; margin-bottom: 30px;">¡Hola mi nena hermosa!</h1>
+            <h2 style="color: #764ba2; font-size: 28px; margin-bottom: 40px;">Tengo algo que decirte ❤️</h2>
+            <p style="font-size: 20px; color: #764ba2; margin-top: 80px; animation: pulse 1.5s infinite;">Toca la pantalla</p>
+            <div style="font-size: 40px; margin-top: 40px; animation: bounce 2s infinite;">👇</div>
+        </div>
+
+        <div class="initial-content" id="initialContent" style="display: none;">
+            <div class="hearts-container">❤️ 💕 ❤️</div>
+            </h1>
+            <h1 style="color: #ff1493;">MI SAN VALENTÍN</h1>
+            <p>Agradezco la espera, pero, necesito hacerte esta pregunta especial.<br><span style="color: #000000; font-weight: bold;">¿Aceptarías ser mi compañía en este día del amor?</span></p>
+            <div class="buttons-container">
+                <button class="btn-yes" onclick="handleYes()">¡SÍ! 💕</button>
+                <button class="btn-no" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div class="hearts-container">❤️ 💕 ❤️</div>
+            <h2>¡YESSS! 🎉</h2>
+            <p>Eres el/la mejor San Valentín que podría pedir.</p>
+            <p style="font-size: 18px; margin-top: 30px;">Te amo ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = Math.random() * window.innerHeight + 'px';
+                confetti.style.background = ['#ff1493', '#ff69b4', '#ffc0cb', '#ff6b9d'][Math.floor(Math.random() * 4)];
+                confetti.style.animation = `floatUp ${2 + Math.random() * 2}s ease-out forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        function createFloatingHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = window.innerHeight + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.animation = `sparkleAnim ${1}s ease-out forwards`;
+                sparkle.style.transform = `translate(${(Math.random() - 0.5) * 100}px, ${(Math.random() - 0.5) * 100}px)`;
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function handleYes() {
+            const finalSection = document.getElementById('finalSection');
+            const container = document.querySelector('.container');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            
+            // Cambiar la música a canción_2.mp3
+            backgroundMusic.src = 'canción_2.mp3';
+            backgroundMusic.load();
+            backgroundMusic.play().catch(err => console.log('Error al reproducir música:', err));
+            
+            container.style.opacity = '0';
+            container.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                finalSection.classList.add('show');
+            }, 250);
+            
+            createConfetti();
+            createFloatingHearts();
+
+            // Reproducir un sonido si está disponible (opcional)
+            playHeartbeatSound();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('show');
+        }
+
+        function closeFinalSection() {
+            const finalSection = document.getElementById('finalSection');
+            finalSection.classList.remove('show');
+        }
+
+        function handleNo() {
+            const noBtn = event.target;
+            const randomX = Math.random() * (window.innerWidth - 200);
+            const randomY = Math.random() * (window.innerHeight - 100);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function playHeartbeatSound() {
+            // Crear un sonido de latido de corazón simple
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.frequency.value = 440;
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Animación inicial
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            
+            welcomeScreen.addEventListener('click', showValentineQuestion);
+            document.addEventListener('touchstart', showValentineQuestion);
+        });
+
+        function showValentineQuestion() {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const initialContent = document.getElementById('initialContent');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+
+            // Reproducir la música cuando toca la pantalla
+            backgroundMusic.volume = 0.5;
+            backgroundMusic.play().catch(err => console.log('Error al reproducir música:', err));
+
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.pointerEvents = 'none';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                initialContent.style.display = 'block';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
